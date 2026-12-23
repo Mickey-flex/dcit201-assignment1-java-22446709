@@ -58,3 +58,46 @@ overridden method is final
 This happens because Java does not allow a subclass to override a method declared as `final` in its parent class.
 
 The `final` keyword protects the method from being changed by subclasses, ensuring that all vehicle types use the original implementation provided by `Vehicle`.
+
+
+### Question 3: Polymorphism (Staff Payroll)
+
+**1. Compile-time Polymorphism**
+
+Compile-time polymorphism is demonstrated through method overloading in the `Payroll` class. The `calculateBonus()` method has two versions:
+
+- `calculateBonus(Employee e)` calculates a bonus of 10% of the employee's pay.
+- `calculateBonus(Employee e, double percent)` calculates a bonus using a percentage supplied by the user.
+
+Java determines which method to call based on the number and types of arguments provided.
+
+**2. Run-time Polymorphism**
+
+Run-time polymorphism is demonstrated through method overriding in the `Employee` subclasses.
+
+- `HourlyEmployee` overrides `calculatePay()` and `getRole()`.
+- `CommissionEmployee` overrides `calculatePay()` and `getRole()`.
+- `Intern` overrides `getRole()`.
+
+Each subclass provides its own implementation of the inherited methods.
+
+**3. Why Each Employee Prints the Correct Role**
+
+All employee objects are stored in an `Employee[]` array, even though they belong to different subclasses.
+
+For example:
+
+```java
+Employee[] staff = {
+    new Employee("Michael", "ST001", 4000.0),
+    new HourlyEmployee("Kojo", "ST002", 20.0, 180),
+    new CommissionEmployee("Ama", "ST003", 3000.0, 10000.0, 0.05),
+    new Intern("Abena", "ST004")
+};
+```
+
+Although the array has the type `Employee[]`, each element refers to an actual object of its respective class.
+
+When `toString()` calls `getRole()` and `calculatePay()`, Java uses the overridden methods belonging to the actual object at runtime. This is called dynamic method dispatch.
+
+Therefore, each employee displays the correct role and pay, even though all the objects are stored in an `Employee[]` array.
