@@ -101,3 +101,51 @@ Although the array has the type `Employee[]`, each element refers to an actual o
 When `toString()` calls `getRole()` and `calculatePay()`, Java uses the overridden methods belonging to the actual object at runtime. This is called dynamic method dispatch.
 
 Therefore, each employee displays the correct role and pay, even though all the objects are stored in an `Employee[]` array.
+
+
+### Question 4: Abstraction 
+
+#### 1. Testing the Abstract Class
+
+I attempted to create an object directly from the `Notification` abstract class using:
+
+```java
+Notification notification = new Notification("0241234567", "Hello students");
+```
+
+**Compiler Error:**
+
+```text
+Notification is abstract; cannot be instantiated
+```
+
+**Explanation:**
+
+The error occurs because `Notification` is an abstract class. Abstract classes cannot be instantiated directly. They are designed to serve as parent classes for other classes.
+
+In this assignment, `SmsNotification`, `EmailNotification` and `PushNotification` extend the `Notification` class and provide implementations for its abstract methods.
+
+#### 2. Why Notification Is an Abstract Class
+
+`Notification` is an abstract class because it provides a common foundation for all notification types.
+
+It contains shared private fields such as `recipient` and `message`, a constructor, getters and the `send()` method.
+
+It also declares abstract methods such as `getChannel()`, `isValidRecipient()` and `getCost()`, which must be implemented by its subclasses.
+
+#### 3. Why Schedulable Is an Interface
+
+`Schedulable` is an interface because it defines a behaviour that different notification classes can implement.
+
+Both `SmsNotification` and `EmailNotification` implement `Schedulable` because they support scheduling.
+
+However, `PushNotification` does not implement the interface because it is not required to support scheduling.
+
+#### 4. Difference Between an Abstract Class and an Interface
+
+| Abstract Class | Interface |
+|---|---|
+| Can contain fields and constructors. | Cannot have ordinary instance fields or constructors. |
+| Can contain abstract and implemented methods. | Defines a contract through methods. |
+| A class inherits using `extends`. | A class uses `implements`. |
+| A class can extend only one class. | A class can implement multiple interfaces. |
